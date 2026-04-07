@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Printer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+      color: #333;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4a90e2;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #357abd; }
+
+    #clear-btn {
+      background: #e24a4a;
+    }
+
+    #clear-btn:hover { background: #bd3535; }
+
+    #output {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      background: white;
+      border-left: 4px solid #4a90e2;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 1rem;
+      color: #222;
+      word-break: break-word;
+      animation: fadein 0.2s ease;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      color: #aaa;
+      font-style: italic;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Text Printer</h1>
+
+  <div class="input-area">
+    <input type="text" id="text-input" placeholder="Type something and press Enter..." autofocus>
+    <button onclick="printText()">Print</button>
+    <button id="clear-btn" onclick="clearOutput()">Clear</button>
+  </div>
+
+  <div id="output">
+    <p class="empty-state" id="empty-state">Nothing printed yet.</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('text-input');
+    const output = document.getElementById('output');
+    const emptyState = document.getElementById('empty-state');
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') printText();
+    });
+
+    function printText() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      emptyState.style.display = 'none';
+
+      const msg = document.createElement('div');
+      msg.className = 'message';
+      msg.textContent = text;
+      output.appendChild(msg);
+
+      input.value = '';
+      input.focus();
+      msg.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearOutput() {
+      const messages = output.querySelectorAll('.message');
+      messages.forEach(m => m.remove());
+      emptyState.style.display = '';
+      input.focus();
+    }
+  </script>
+</body>
+</html>
